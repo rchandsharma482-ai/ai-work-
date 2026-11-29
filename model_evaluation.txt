@@ -1,0 +1,65 @@
+AI BANKRUPTCY EARLY WARNING — MODEL EVALUATION
+==========================================================
+
+Target: insolvency in the following year
+Split: company-grouped train / validation / untouched test
+Selected model: HistGradientBoosting
+Calibration: Sigmoid calibration fitted on training data
+
+HELD-OUT TEST METRICS
+selected_model: HistGradientBoosting
+calibration: Sigmoid calibration fitted on training data
+threshold_objective: f2
+decision_threshold: 0.09000000000000001
+accuracy: 0.9306530153577226
+balanced_accuracy: 0.7344104538185492
+precision: 0.167903852951573
+recall: 0.5289532293986637
+f1_score: 0.2548966997585189
+f2_score: 0.3698800809842704
+roc_auc: 0.8836560191745998
+pr_auc_average_precision: 0.20679578572411586
+brier_score: 0.01956702292958591
+test_rows: 40045
+test_positive_cases: 898
+test_positive_rate: 0.02242477213135223
+true_negatives: 36793
+false_positives: 2354
+false_negatives: 423
+true_positives: 475
+
+CONFUSION MATRIX [[TN, FP], [FN, TP]]
+[[36793  2354]
+ [  423   475]]
+
+CLASSIFICATION REPORT
+              precision    recall  f1-score   support
+
+           0       0.99      0.94      0.96     39147
+           1       0.17      0.53      0.25       898
+
+    accuracy                           0.93     40045
+   macro avg       0.58      0.73      0.61     40045
+weighted avg       0.97      0.93      0.95     40045
+
+MODEL COMPARISON (VALIDATION ONLY)
+['HistGradientBoosting', 0.3648171905067351, 0.7900000000000001, 0.1736641221374046, 0.5033185840707964, 0.18176775071556564]
+['ExtraTrees', 0.34337443421258, 0.42000000000000004, 0.15764958796130418, 0.48672566371681414, 0.14882306933500528]
+['RandomForest', 0.34081166047442124, 0.15000000000000002, 0.1410408042578356, 0.5276548672566371, 0.14091312168278589]
+
+FEATURE IMPORTANCE (permutation PR-AUC decrease)
+Total_liabilities/total_assets: 0.168234 +/- 0.002219
+Net_profit/total_assets: 0.061961 +/- 0.003673
+EBIT/total_assets: 0.022994 +/- 0.001616
+EBIT/financial_costs: 0.010201 +/- 0.001357
+Net_profit/total_operating_revenue: 0.003103 +/- 0.001596
+Working_capital/total_assets: 0.001597 +/- 0.001088
+Current_assets/short_term_liabilities: 0.000435 +/- 0.000642
+
+LIMITATIONS
+- One grouped holdout split; repeat across multiple seeds for stability.
+- This is not a fully time-forward external validation study.
+- Threshold was tuned for F2 on validation data; it is not universal.
+- Brier score is reported; calibration quality should be reviewed separately.
+- Check whether financial_costs and dashboard Interest_Expense are equivalent.
+- Educational/research screening only, not a bankruptcy determination.

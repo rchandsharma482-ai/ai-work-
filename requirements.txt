@@ -1,0 +1,15 @@
+streamlit
+numpy
+plotly
+scikit-learn
+openpyxl
+joblib
+python-dotenv
+groq
+PyMuPDF
+Pillow
+pdfplumber
+python-docx
+xlrd
+duckdb
+reportlab
